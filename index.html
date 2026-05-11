@@ -1,0 +1,2142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reproducción en organismos sencillos y plantas — Grado 8°</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde-hoja:#2d5a3d;
+    --verde-suave:#7fb069;
+    --verde-claro:#d8e8c8;
+    --crema:#f7f3e9;
+    --tierra:#8b5a3c;
+    --tierra-oscuro:#5c3a26;
+    --flor-rosa:#e8a4b8;
+    --flor-amarillo:#f4c95d;
+    --azul-agua:#6ba3c4;
+    --negro-tinta:#1f2a1f;
+    --borde:rgba(31,42,31,0.12);
+    --sombra:0 4px 20px rgba(31,42,31,0.08);
+    --sombra-hover:0 8px 32px rgba(31,42,31,0.15);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Outfit',sans-serif;
+    background:var(--crema);
+    color:var(--negro-tinta);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  /* Textura de papel sutil */
+  body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(127,176,105,0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(232,164,184,0.05) 0%, transparent 50%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* HEADER */
+  header{
+    position:relative;
+    background:linear-gradient(135deg, var(--verde-hoja) 0%, #3d6e4d 100%);
+    color:var(--crema);
+    padding:60px 24px 80px;
+    overflow:hidden;
+  }
+  header::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(244,201,93,0.15) 0%, transparent 30%),
+      radial-gradient(circle at 90% 80%, rgba(232,164,184,0.12) 0%, transparent 35%);
+  }
+  .header-content{
+    max-width:1100px;
+    margin:0 auto;
+    position:relative;
+    z-index:2;
+  }
+  .institucion{
+    font-size:.85rem;
+    letter-spacing:.25em;
+    text-transform:uppercase;
+    opacity:.85;
+    margin-bottom:24px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .institucion::before{
+    content:'';
+    width:40px;
+    height:1px;
+    background:var(--crema);
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:800;
+    font-size:clamp(2.4rem, 5vw, 4.2rem);
+    line-height:1.05;
+    letter-spacing:-0.02em;
+    margin-bottom:20px;
+  }
+  h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--flor-amarillo);
+  }
+  .subtitulo{
+    font-size:1.15rem;
+    max-width:640px;
+    opacity:.92;
+    margin-bottom:32px;
+  }
+  .meta-info{
+    display:flex;
+    flex-wrap:wrap;
+    gap:24px;
+    font-size:.9rem;
+    opacity:.85;
+  }
+  .meta-info span{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .meta-info span::before{
+    content:'';
+    width:6px;
+    height:6px;
+    background:var(--flor-amarillo);
+    border-radius:50%;
+  }
+
+  /* Elementos decorativos del header */
+  .deco-leaf{
+    position:absolute;
+    opacity:.15;
+    pointer-events:none;
+  }
+  .deco-leaf.l1{top:20px;right:8%;font-size:6rem;transform:rotate(-25deg)}
+  .deco-leaf.l2{bottom:30px;left:5%;font-size:4rem;transform:rotate(15deg)}
+  .deco-leaf.l3{top:50%;right:20%;font-size:3rem;transform:rotate(45deg)}
+
+  /* Navegación */
+  nav.indice{
+    background:var(--crema);
+    position:sticky;
+    top:0;
+    z-index:100;
+    border-bottom:1px solid var(--borde);
+    padding:16px 24px;
+    backdrop-filter:blur(8px);
+    box-shadow:0 2px 8px rgba(31,42,31,0.04);
+  }
+  .nav-inner{
+    max-width:1100px;
+    margin:0 auto;
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .nav-inner::-webkit-scrollbar{display:none}
+  nav.indice a{
+    flex-shrink:0;
+    padding:8px 16px;
+    border-radius:999px;
+    text-decoration:none;
+    color:var(--negro-tinta);
+    font-size:.85rem;
+    font-weight:500;
+    border:1px solid var(--borde);
+    transition:all .2s ease;
+    white-space:nowrap;
+  }
+  nav.indice a:hover{
+    background:var(--verde-hoja);
+    color:var(--crema);
+    border-color:var(--verde-hoja);
+    transform:translateY(-1px);
+  }
+
+  /* Contenedor principal */
+  main{
+    max-width:1100px;
+    margin:0 auto;
+    padding:60px 24px;
+    position:relative;
+    z-index:1;
+  }
+
+  /* Secciones */
+  section{
+    margin-bottom:80px;
+    scroll-margin-top:80px;
+  }
+  .section-tag{
+    display:inline-block;
+    font-size:.75rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--verde-hoja);
+    font-weight:600;
+    margin-bottom:12px;
+    padding:6px 14px;
+    background:var(--verde-claro);
+    border-radius:999px;
+  }
+  h2{
+    font-family:'Fraunces',serif;
+    font-size:clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight:700;
+    line-height:1.15;
+    margin-bottom:20px;
+    color:var(--negro-tinta);
+    letter-spacing:-0.01em;
+  }
+  h2 .num{
+    color:var(--verde-suave);
+    font-style:italic;
+    margin-right:12px;
+    font-weight:500;
+  }
+  h3{
+    font-family:'Fraunces',serif;
+    font-size:1.4rem;
+    font-weight:600;
+    margin:24px 0 12px;
+    color:var(--tierra-oscuro);
+  }
+  p{margin-bottom:14px}
+
+  /* Pregunta orientadora destacada */
+  .pregunta-clave{
+    background:linear-gradient(135deg, var(--flor-amarillo) 0%, #f0b840 100%);
+    padding:40px;
+    border-radius:24px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:var(--sombra);
+  }
+  .pregunta-clave::before{
+    content:'?';
+    position:absolute;
+    top:-30px;
+    right:-10px;
+    font-family:'Fraunces',serif;
+    font-size:15rem;
+    font-weight:800;
+    color:rgba(255,255,255,0.25);
+    line-height:1;
+  }
+  .pregunta-clave p{
+    font-family:'Fraunces',serif;
+    font-size:clamp(1.2rem, 2.5vw, 1.6rem);
+    font-weight:500;
+    font-style:italic;
+    position:relative;
+    z-index:1;
+    color:var(--tierra-oscuro);
+    margin:0;
+  }
+
+  /* Tarjetas de objetivos */
+  .objetivos-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:20px;
+    margin-top:24px;
+  }
+  .objetivo-card{
+    background:white;
+    padding:24px;
+    border-radius:16px;
+    border:1px solid var(--borde);
+    transition:all .3s ease;
+    position:relative;
+  }
+  .objetivo-card:hover{
+    transform:translateY(-4px);
+    box-shadow:var(--sombra-hover);
+    border-color:var(--verde-suave);
+  }
+  .objetivo-icon{
+    width:44px;
+    height:44px;
+    background:var(--verde-claro);
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.4rem;
+    margin-bottom:14px;
+  }
+  .objetivo-card p{
+    font-size:.95rem;
+    margin:0;
+  }
+
+  /* Conceptos clave - estilo glosario */
+  .conceptos-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
+    gap:16px;
+    margin-top:24px;
+  }
+  .concepto{
+    background:white;
+    padding:20px;
+    border-radius:14px;
+    border-left:4px solid var(--verde-suave);
+    box-shadow:var(--sombra);
+    transition:all .25s ease;
+  }
+  .concepto:hover{
+    transform:translateX(4px);
+    border-left-color:var(--flor-amarillo);
+  }
+  .concepto h4{
+    font-family:'Fraunces',serif;
+    font-size:1.15rem;
+    color:var(--verde-hoja);
+    margin-bottom:6px;
+  }
+  .concepto .ejemplo{
+    margin-top:8px;
+    font-size:.85rem;
+    color:var(--tierra);
+    font-style:italic;
+  }
+  .concepto .ejemplo::before{
+    content:'✿ ';
+    color:var(--flor-rosa);
+  }
+
+  /* Diagrama interactivo de ciclo */
+  .ciclo-organismos{
+    background:white;
+    padding:40px;
+    border-radius:24px;
+    box-shadow:var(--sombra);
+    margin-top:24px;
+    position:relative;
+  }
+  .ciclo-svg-container{
+    display:flex;
+    justify-content:center;
+    margin:20px 0;
+  }
+  .ciclo-svg-container svg{
+    max-width:100%;
+    height:auto;
+  }
+  .ciclo-step{
+    cursor:pointer;
+    transition:all .3s ease;
+  }
+  .ciclo-step:hover circle{
+    fill:var(--flor-amarillo);
+  }
+  .ciclo-info{
+    margin-top:20px;
+    padding:20px;
+    background:var(--verde-claro);
+    border-radius:12px;
+    min-height:60px;
+    text-align:center;
+    font-size:1rem;
+    transition:all .3s ease;
+  }
+
+  /* Tarjetas de estructuras vegetativas */
+  .estructuras-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    gap:20px;
+    margin-top:24px;
+  }
+  .estructura{
+    background:white;
+    border-radius:18px;
+    padding:24px;
+    box-shadow:var(--sombra);
+    transition:all .3s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .estructura::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:6px;
+    background:var(--c);
+  }
+  .estructura:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--sombra-hover);
+  }
+  .estructura .icono{
+    font-size:3rem;
+    margin-bottom:12px;
+    display:block;
+  }
+  .estructura h4{
+    font-family:'Fraunces',serif;
+    font-size:1.3rem;
+    color:var(--negro-tinta);
+    margin-bottom:8px;
+  }
+  .estructura p{
+    font-size:.9rem;
+    margin-bottom:8px;
+  }
+  .estructura .ej{
+    display:inline-block;
+    margin-top:10px;
+    padding:4px 12px;
+    background:var(--verde-claro);
+    color:var(--verde-hoja);
+    border-radius:999px;
+    font-size:.8rem;
+    font-weight:500;
+  }
+
+  /* Técnicas artificiales con tabs */
+  .tecnicas-tabs{
+    margin-top:24px;
+    background:white;
+    border-radius:20px;
+    box-shadow:var(--sombra);
+    overflow:hidden;
+  }
+  .tabs-header{
+    display:flex;
+    border-bottom:1px solid var(--borde);
+  }
+  .tab-btn{
+    flex:1;
+    padding:20px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    font-family:'Outfit',sans-serif;
+    font-size:1rem;
+    font-weight:500;
+    color:var(--tierra);
+    transition:all .25s ease;
+    border-bottom:3px solid transparent;
+  }
+  .tab-btn:hover{background:var(--crema)}
+  .tab-btn.active{
+    color:var(--verde-hoja);
+    border-bottom-color:var(--verde-hoja);
+    background:var(--verde-claro);
+  }
+  .tab-content{
+    padding:32px;
+    display:none;
+    animation:fadeIn .4s ease;
+  }
+  .tab-content.active{display:block}
+  @keyframes fadeIn{
+    from{opacity:0;transform:translateY(8px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  .pasos-tecnica{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));
+    gap:16px;
+    margin-top:20px;
+  }
+  .paso{
+    background:var(--crema);
+    padding:18px;
+    border-radius:12px;
+    position:relative;
+  }
+  .paso-num{
+    position:absolute;
+    top:-12px;
+    left:18px;
+    background:var(--verde-hoja);
+    color:white;
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:600;
+    font-size:.85rem;
+  }
+  .paso p{
+    margin-top:6px;
+    font-size:.9rem;
+    margin-bottom:0;
+  }
+
+  /* ========== JUEGOS ========== */
+  .juego-container{
+    background:linear-gradient(135deg, #fefcf7 0%, #f7f3e9 100%);
+    border:2px dashed var(--verde-suave);
+    border-radius:24px;
+    padding:32px;
+    margin-top:24px;
+    position:relative;
+  }
+  .juego-header{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom:24px;
+  }
+  .juego-emoji{
+    font-size:2.4rem;
+  }
+  .juego-titulo{
+    font-family:'Fraunces',serif;
+    font-size:1.5rem;
+    font-weight:700;
+    color:var(--verde-hoja);
+  }
+  .juego-instruccion{
+    font-size:.95rem;
+    color:var(--tierra);
+    margin-bottom:20px;
+  }
+  .puntaje{
+    position:absolute;
+    top:20px;
+    right:24px;
+    background:var(--verde-hoja);
+    color:white;
+    padding:8px 16px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:.9rem;
+  }
+
+  /* Juego 1: Arrastrar y clasificar */
+  .clasificar-area{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-bottom:24px;
+  }
+  .columna-drop{
+    background:white;
+    border:2px solid var(--borde);
+    border-radius:16px;
+    padding:20px;
+    min-height:200px;
+    transition:all .25s ease;
+  }
+  .columna-drop.over{
+    border-color:var(--verde-hoja);
+    background:var(--verde-claro);
+  }
+  .columna-drop h4{
+    font-family:'Fraunces',serif;
+    text-align:center;
+    margin-bottom:14px;
+    color:var(--verde-hoja);
+    font-size:1.1rem;
+  }
+  .columna-drop.natural h4::before{content:'🌿 '}
+  .columna-drop.artificial h4::before{content:'✂️ '}
+  .items-pool{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:20px;
+    background:white;
+    border-radius:16px;
+    min-height:80px;
+    border:1px solid var(--borde);
+  }
+  .item-drag{
+    background:var(--flor-amarillo);
+    color:var(--tierra-oscuro);
+    padding:10px 16px;
+    border-radius:999px;
+    cursor:grab;
+    font-size:.9rem;
+    font-weight:500;
+    user-select:none;
+    transition:all .2s ease;
+    border:2px solid transparent;
+  }
+  .item-drag:hover{transform:scale(1.05)}
+  .item-drag:active{cursor:grabbing}
+  .item-drag.dragging{opacity:.4}
+  .item-drag.correcto{
+    background:var(--verde-suave);
+    color:white;
+    border-color:var(--verde-hoja);
+  }
+  .item-drag.incorrecto{
+    background:#e87171;
+    color:white;
+    animation:shake .4s ease;
+  }
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    25%{transform:translateX(-6px)}
+    75%{transform:translateX(6px)}
+  }
+  .juego-btn{
+    background:var(--verde-hoja);
+    color:white;
+    border:none;
+    padding:12px 24px;
+    border-radius:999px;
+    font-family:'Outfit',sans-serif;
+    font-weight:600;
+    cursor:pointer;
+    font-size:.95rem;
+    transition:all .25s ease;
+  }
+  .juego-btn:hover{
+    background:var(--negro-tinta);
+    transform:translateY(-2px);
+  }
+  .feedback{
+    margin-top:16px;
+    padding:14px 18px;
+    border-radius:12px;
+    font-size:.95rem;
+    display:none;
+  }
+  .feedback.show{display:block;animation:fadeIn .3s ease}
+  .feedback.bien{
+    background:var(--verde-claro);
+    color:var(--verde-hoja);
+    border-left:4px solid var(--verde-hoja);
+  }
+  .feedback.mal{
+    background:#fdd;
+    color:#a33;
+    border-left:4px solid #a33;
+  }
+
+  /* Juego 2: Quiz de selección */
+  .quiz-pregunta{
+    background:white;
+    padding:24px;
+    border-radius:16px;
+    margin-bottom:16px;
+    box-shadow:var(--sombra);
+  }
+  .quiz-pregunta h4{
+    font-family:'Fraunces',serif;
+    font-size:1.1rem;
+    margin-bottom:14px;
+    color:var(--negro-tinta);
+  }
+  .quiz-opciones{
+    display:grid;
+    gap:10px;
+  }
+  .quiz-opcion{
+    background:var(--crema);
+    border:2px solid transparent;
+    padding:12px 16px;
+    border-radius:10px;
+    cursor:pointer;
+    text-align:left;
+    font-family:'Outfit',sans-serif;
+    font-size:.95rem;
+    transition:all .2s ease;
+  }
+  .quiz-opcion:hover{
+    border-color:var(--verde-suave);
+    background:var(--verde-claro);
+  }
+  .quiz-opcion.correcta{
+    background:var(--verde-suave);
+    color:white;
+    border-color:var(--verde-hoja);
+  }
+  .quiz-opcion.incorrecta{
+    background:#e87171;
+    color:white;
+    border-color:#a33;
+  }
+  .quiz-opcion:disabled{cursor:not-allowed}
+
+  /* Juego 3: Memoria */
+  .memoria-tablero{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:10px;
+    max-width:480px;
+    margin:0 auto;
+  }
+  .carta{
+    aspect-ratio:1;
+    background:var(--verde-hoja);
+    border-radius:12px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.6rem;
+    color:transparent;
+    transition:all .3s ease;
+    position:relative;
+    perspective:600px;
+  }
+  .carta::before{
+    content:'?';
+    color:var(--flor-amarillo);
+    font-family:'Fraunces',serif;
+    font-size:1.8rem;
+    font-weight:700;
+  }
+  .carta.volteada{
+    background:var(--flor-amarillo);
+    color:var(--tierra-oscuro);
+  }
+  .carta.volteada::before{display:none}
+  .carta.acertada{
+    background:var(--verde-suave);
+    color:white;
+    cursor:default;
+  }
+  .carta.acertada::before{display:none}
+  .memoria-info{
+    text-align:center;
+    margin-top:20px;
+    font-size:1rem;
+    color:var(--tierra);
+  }
+  .memoria-info strong{color:var(--verde-hoja)}
+
+  /* Juego 4: Ordenar pasos */
+  .ordenar-lista{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:16px;
+  }
+  .ordenar-item{
+    background:white;
+    padding:14px 18px;
+    border-radius:12px;
+    cursor:grab;
+    border:2px solid var(--borde);
+    display:flex;
+    align-items:center;
+    gap:12px;
+    transition:all .2s ease;
+    user-select:none;
+  }
+  .ordenar-item:hover{border-color:var(--verde-suave)}
+  .ordenar-item.dragging{opacity:.5}
+  .drag-handle{
+    color:var(--verde-suave);
+    font-size:1.2rem;
+    cursor:grab;
+  }
+  .ordenar-item.correcto{background:var(--verde-claro);border-color:var(--verde-hoja)}
+  .ordenar-item.incorrecto{background:#fdd;border-color:#a33}
+
+  /* Autoevaluación */
+  .autoeval{
+    background:white;
+    padding:32px;
+    border-radius:20px;
+    box-shadow:var(--sombra);
+    margin-top:24px;
+  }
+  .criterio-row{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:16px;
+    align-items:center;
+    padding:14px 0;
+    border-bottom:1px solid var(--borde);
+  }
+  .criterio-row:last-child{border-bottom:none}
+  .criterio-row p{margin:0;font-size:.95rem}
+  .estrellas{display:flex;gap:4px}
+  .estrella{
+    cursor:pointer;
+    font-size:1.4rem;
+    color:#ddd;
+    transition:all .2s ease;
+  }
+  .estrella.activa{color:var(--flor-amarillo)}
+  .estrella:hover{transform:scale(1.2)}
+
+  /* Footer */
+  footer{
+    background:var(--negro-tinta);
+    color:var(--crema);
+    padding:50px 24px;
+    text-align:center;
+    margin-top:80px;
+  }
+  footer .reflexion{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:1.2rem;
+    max-width:680px;
+    margin:0 auto 20px;
+    line-height:1.5;
+  }
+  footer .creditos{
+    font-size:.85rem;
+    opacity:.7;
+    margin-top:30px;
+  }
+
+  /* Responsive */
+  @media (max-width:700px){
+    header{padding:50px 20px 60px}
+    main{padding:40px 20px}
+    .clasificar-area{grid-template-columns:1fr}
+    .memoria-tablero{grid-template-columns:repeat(4, 1fr);gap:6px}
+    .carta{font-size:1.2rem}
+    .carta::before{font-size:1.4rem}
+    .tabs-header{flex-direction:column}
+    .tab-btn{border-bottom:1px solid var(--borde)}
+    .tab-btn.active{border-bottom:1px solid var(--verde-hoja)}
+    .pregunta-clave{padding:28px}
+    .puntaje{position:static;display:inline-block;margin-bottom:16px}
+    .juego-header{flex-wrap:wrap}
+  }
+
+  /* Animaciones de entrada */
+  .fade-in{
+    opacity:0;
+    transform:translateY(20px);
+    transition:all .6s ease;
+  }
+  .fade-in.visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* Confetti */
+  .confetti{
+    position:fixed;
+    width:10px;
+    height:10px;
+    pointer-events:none;
+    z-index:9999;
+    animation:confetti-fall 3s ease-out forwards;
+  }
+  @keyframes confetti-fall{
+    0%{transform:translateY(-100vh) rotate(0deg);opacity:1}
+    100%{transform:translateY(100vh) rotate(720deg);opacity:0}
+  }
+
+  /* ========== MENÚ PRINCIPAL (HUB) ========== */
+  .vista-hub{display:none}
+  .vista-hub.activa{display:block;animation:fadeIn .5s ease}
+  .vista-seccion{display:none}
+  .vista-seccion.activa{display:block;animation:fadeIn .5s ease}
+
+  .hub-intro{
+    text-align:center;
+    margin-bottom:48px;
+    padding:0 16px;
+  }
+  .hub-intro h2{
+    font-family:'Fraunces',serif;
+    font-size:clamp(1.8rem, 3.5vw, 2.4rem);
+    color:var(--verde-hoja);
+    margin-bottom:12px;
+  }
+  .hub-intro p{
+    font-size:1.05rem;
+    color:var(--tierra);
+    max-width:600px;
+    margin:0 auto;
+  }
+
+  .secciones-menu{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:22px;
+    margin-bottom:40px;
+  }
+
+  .seccion-card{
+    background:white;
+    border:2px solid var(--borde);
+    border-radius:22px;
+    padding:28px 24px;
+    cursor:pointer;
+    text-align:left;
+    font-family:'Outfit',sans-serif;
+    transition:all .3s ease;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    min-height:200px;
+  }
+  .seccion-card::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:6px;
+    background:var(--c, var(--verde-suave));
+  }
+  .seccion-card:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--sombra-hover);
+    border-color:var(--c, var(--verde-suave));
+  }
+  .seccion-card .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:14px;
+  }
+  .seccion-card .num-grande{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:2.4rem;
+    font-weight:600;
+    color:var(--c, var(--verde-suave));
+    line-height:1;
+    opacity:.7;
+  }
+  .seccion-card .card-icon{
+    font-size:2.4rem;
+    line-height:1;
+  }
+  .seccion-card h3{
+    font-family:'Fraunces',serif;
+    font-size:1.25rem;
+    font-weight:700;
+    color:var(--negro-tinta);
+    margin:0 0 8px;
+    line-height:1.2;
+  }
+  .seccion-card p{
+    font-size:.92rem;
+    color:var(--tierra);
+    margin:0 0 18px;
+    flex-grow:1;
+  }
+  .seccion-card .ir-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:.88rem;
+    font-weight:600;
+    color:var(--verde-hoja);
+    margin-top:auto;
+    transition:gap .25s ease;
+  }
+  .seccion-card:hover .ir-btn{gap:12px}
+
+  /* Barra superior con botón "volver al menú" */
+  .barra-volver{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:var(--crema);
+    border-bottom:1px solid var(--borde);
+    padding:14px 24px;
+    backdrop-filter:blur(8px);
+    box-shadow:0 2px 8px rgba(31,42,31,0.04);
+    display:none;
+  }
+  .barra-volver.visible{display:block}
+  .barra-volver-inner{
+    max-width:1100px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .btn-volver{
+    background:var(--verde-hoja);
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:999px;
+    font-family:'Outfit',sans-serif;
+    font-weight:600;
+    font-size:.9rem;
+    cursor:pointer;
+    transition:all .25s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+  .btn-volver:hover{
+    background:var(--negro-tinta);
+    transform:translateX(-3px);
+  }
+  .seccion-actual{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    color:var(--tierra);
+    font-size:.95rem;
+  }
+
+  /* Navegación entre secciones al final de cada una */
+  .nav-secciones{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    margin-top:50px;
+    padding-top:30px;
+    border-top:1px solid var(--borde);
+    flex-wrap:wrap;
+  }
+  .nav-btn{
+    background:white;
+    border:1px solid var(--borde);
+    padding:14px 22px;
+    border-radius:14px;
+    cursor:pointer;
+    font-family:'Outfit',sans-serif;
+    font-weight:500;
+    color:var(--negro-tinta);
+    transition:all .25s ease;
+    text-align:left;
+    font-size:.9rem;
+    flex:1;
+    min-width:200px;
+  }
+  .nav-btn:hover{
+    background:var(--verde-claro);
+    border-color:var(--verde-hoja);
+    transform:translateY(-2px);
+  }
+  .nav-btn .label{
+    display:block;
+    font-size:.75rem;
+    color:var(--tierra);
+    margin-bottom:4px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+  }
+  .nav-btn.menu{
+    background:var(--verde-claro);
+    border-color:var(--verde-suave);
+    text-align:center;
+  }
+  .nav-btn.menu:hover{
+    background:var(--verde-suave);
+    color:white;
+  }
+
+  @media (max-width:700px){
+    .secciones-menu{grid-template-columns:1fr;gap:16px}
+    .seccion-card{padding:22px 20px;min-height:auto}
+    .nav-secciones{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="deco-leaf l1">🌿</span>
+  <span class="deco-leaf l2">🌱</span>
+  <span class="deco-leaf l3">🍃</span>
+  <div class="header-content">
+    <div class="institucion">Institución Educativa Normal Superior de Sincelejo</div>
+    <h1>Reproducción en <em>organismos sencillos</em> y plantas</h1>
+    <p class="subtitulo">Una aventura por los caminos asombrosos en los que la vida se multiplica: desde una bacteria que se divide hasta una papa con brotes en sus ojos.</p>
+    <div class="meta-info">
+      <span>Ciencias Naturales</span>
+      <span>Grado 8°</span>
+      <span>Período II</span>
+      <span>Docente: Samara Irina</span>
+    </div>
+  </div>
+</header>
+
+<div class="barra-volver" id="barraVolver">
+  <div class="barra-volver-inner">
+    <button class="btn-volver" onclick="volverMenu()">← Volver al menú principal</button>
+    <span class="seccion-actual" id="seccionActual"></span>
+  </div>
+</div>
+
+<main>
+
+<!-- ========== MENÚ PRINCIPAL / HUB ========== -->
+<div id="vista-hub" class="vista-hub activa">
+  <div class="hub-intro">
+    <h2>Explora la guía paso a paso 🌱</h2>
+    <p>Toca cada tarjeta para abrir su sección. Aprende a tu ritmo, una etapa a la vez. Puedes volver al menú cuando quieras.</p>
+  </div>
+
+  <div class="secciones-menu">
+    <button class="seccion-card" style="--c:#7fb069" onclick="mostrarSeccion('aprender')">
+      <div class="card-top">
+        <span class="num-grande">01</span>
+        <span class="card-icon">🎯</span>
+      </div>
+      <h3>¿Qué vamos a aprender?</h3>
+      <p>Objetivos y metas de toda la guía.</p>
+      <span class="ir-btn">Entrar →</span>
+    </button>
+
+    <button class="seccion-card" style="--c:#f4c95d" onclick="mostrarSeccion('pregunta')">
+      <div class="card-top">
+        <span class="num-grande">02</span>
+        <span class="card-icon">❓</span>
+      </div>
+      <h3>Pregunta orientadora</h3>
+      <p>La gran pregunta que guía nuestro estudio.</p>
+      <span class="ir-btn">Entrar →</span>
+    </button>
+
+    <button class="seccion-card" style="--c:#e8a4b8" onclick="mostrarSeccion('previas')">
+      <div class="card-top">
+        <span class="num-grande">03</span>
+        <span class="card-icon">💭</span>
+      </div>
+      <h3>Activemos ideas previas</h3>
+      <p>Reflexiona antes de empezar el tema.</p>
+      <span class="ir-btn">Entrar →</span>
+    </button>
+
+    <button class="seccion-card" style="--c:#6ba3c4" onclick="mostrarSeccion('conceptos')">
+      <div class="card-top">
+        <span class="num-grande">04</span>
+        <span class="card-icon">📖</span>
+      </div>
+      <h3>Conceptos clave</h3>
+      <p>El glosario con todas las palabras importantes.</p>
+      <span class="ir-btn">Entrar →</span>
+    </button>
+
+    <button class="seccion-card" style="--c:#8b5a3c" onclick="mostrarSeccion('organismos')">
+      <div class="card-top">
+        <span class="num-grande">05</span>
+        <span class="card-icon">🦠</span>
+      </div>
+      <h3>Organismos sencillos</h3>
+      <p>Bacterias, levaduras y hongos: ¡cómo se reproducen!</p>
+      <span class="ir-btn">Entrar →</span>
+    </button>
+
+    <button class="seccion-card" style="--c:#2d5a3d" onclick="mostrarSeccion('plantas')">
+      <div class="card-top">
+        <span class="num-grande">06</span>
+        <span class="card-icon">🌿</span>
+      </div>
+      <h3>Reproducción vegetativa natural</h3>
+      <p>Estolones, rizomas, bulbos y tubérculos.</p>
+      <span class="ir-btn">Entrar →</span>
+    </button>
+
+    <button class="seccion-card" style="--c:#5c3a26" onclick="mostrarSeccion('tecnicas')">
+      <div class="card-top">
+        <span class="num-grande">07</span>
+        <span class="card-icon">✂️</span>
+      </div>
+      <h3>Técnicas artificiales</h3>
+      <p>Esqueje, acodo e injerto paso a paso.</p>
+      <span class="ir-btn">Entrar →</span>
+    </button>
+
+    <button class="seccion-card" style="--c:#f4c95d" onclick="mostrarSeccion('juegos')">
+      <div class="card-top">
+        <span class="num-grande">08</span>
+        <span class="card-icon">🎮</span>
+      </div>
+      <h3>Zona de juegos</h3>
+      <p>Cuatro juegos para poner a prueba lo aprendido.</p>
+      <span class="ir-btn">Entrar →</span>
+    </button>
+
+    <button class="seccion-card" style="--c:#e8a4b8" onclick="mostrarSeccion('evaluo')">
+      <div class="card-top">
+        <span class="num-grande">09</span>
+        <span class="card-icon">⭐</span>
+      </div>
+      <h3>Valoro mis aprendizajes</h3>
+      <p>Autoevaluación y cierre tipo Saber.</p>
+      <span class="ir-btn">Entrar →</span>
+    </button>
+  </div>
+</div>
+
+<!-- ========== ¿Qué vamos a aprender? ========== -->
+<section id="aprender" class="vista-seccion fade-in">
+  <span class="section-tag">Sección 01</span>
+  <h2><span class="num">01.</span>¿Qué vamos a aprender?</h2>
+  <p>En esta guía estudiarás diferentes formas de reproducción en <strong>organismos sencillos</strong> y <strong>plantas</strong>. Aprenderás a reconocer ciclos reproductores básicos, a explicar la reproducción vegetativa natural y a diferenciarla de la artificial.</p>
+
+  <div class="objetivos-grid">
+    <div class="objetivo-card">
+      <div class="objetivo-icon">🦠</div>
+      <p>Reconocer formas de reproducción en bacterias, levaduras y hongos.</p>
+    </div>
+    <div class="objetivo-card">
+      <div class="objetivo-icon">🌬️</div>
+      <p>Explicar ciclos con multiplicación rápida, dispersión y estructuras de resistencia.</p>
+    </div>
+    <div class="objetivo-card">
+      <div class="objetivo-icon">🌸</div>
+      <p>Diferenciar reproducción sexual y vegetativa en plantas.</p>
+    </div>
+    <div class="objetivo-card">
+      <div class="objetivo-icon">🥔</div>
+      <p>Identificar estolones, rizomas, bulbos y tubérculos.</p>
+    </div>
+    <div class="objetivo-card">
+      <div class="objetivo-icon">✂️</div>
+      <p>Comprender técnicas como esqueje, acodo e injerto.</p>
+    </div>
+    <div class="objetivo-card">
+      <div class="objetivo-icon">🌍</div>
+      <p>Relacionar ejemplos del entorno con los conceptos del tema.</p>
+    </div>
+  </div>
+
+  <div class="nav-secciones">
+    <button class="nav-btn menu" onclick="volverMenu()">🏠 Menú principal</button>
+    <button class="nav-btn" onclick="mostrarSeccion('pregunta')"><span class="label">Siguiente →</span>02. Pregunta orientadora</button>
+  </div>
+</section>
+
+<!-- ========== Pregunta orientadora ========== -->
+<section id="pregunta" class="vista-seccion fade-in">
+  <span class="section-tag">Sección 02</span>
+  <h2><span class="num">02.</span>Pregunta orientadora</h2>
+  <div class="pregunta-clave">
+    <p>¿Cómo pueden algunos organismos sencillos y plantas formar nuevos individuos sin depender siempre de semillas o de la unión de células sexuales?</p>
+  </div>
+
+  <div class="nav-secciones">
+    <button class="nav-btn" onclick="mostrarSeccion('aprender')"><span class="label">← Anterior</span>01. ¿Qué vamos a aprender?</button>
+    <button class="nav-btn menu" onclick="volverMenu()">🏠 Menú</button>
+    <button class="nav-btn" onclick="mostrarSeccion('previas')"><span class="label">Siguiente →</span>03. Ideas previas</button>
+  </div>
+</section>
+
+<!-- ========== Ideas previas ========== -->
+<section id="previas" class="vista-seccion fade-in">
+  <span class="section-tag">Sección 03</span>
+  <h2><span class="num">03.</span>Activemos ideas previas</h2>
+  <p>Antes de iniciar, reflexiona sobre estas preguntas. ¡No te preocupes si aún no sabes todas las respuestas! Al final de la guía podrás contestarlas con seguridad.</p>
+
+  <div class="objetivos-grid">
+    <div class="objetivo-card">
+      <div class="objetivo-icon">🍓</div>
+      <p>¿Has visto una papa con brotes, una cebolla germinando o una fresa con tallos largos?</p>
+    </div>
+    <div class="objetivo-card">
+      <div class="objetivo-icon">🌱</div>
+      <p>¿Qué ocurre cuando se siembra un pedazo de tallo y produce raíces?</p>
+    </div>
+    <div class="objetivo-card">
+      <div class="objetivo-icon">🍞</div>
+      <p>¿Por qué el moho puede extenderse rápidamente sobre el pan?</p>
+    </div>
+    <div class="objetivo-card">
+      <div class="objetivo-icon">🌰</div>
+      <p>¿Qué diferencias hay entre una planta nacida de semilla y otra de tubérculo?</p>
+    </div>
+  </div>
+
+  <div class="nav-secciones">
+    <button class="nav-btn" onclick="mostrarSeccion('pregunta')"><span class="label">← Anterior</span>02. Pregunta orientadora</button>
+    <button class="nav-btn menu" onclick="volverMenu()">🏠 Menú</button>
+    <button class="nav-btn" onclick="mostrarSeccion('conceptos')"><span class="label">Siguiente →</span>04. Conceptos clave</button>
+  </div>
+</section>
+
+<!-- ========== Conceptos clave ========== -->
+<section id="conceptos" class="vista-seccion fade-in">
+  <span class="section-tag">Sección 04 · Glosario</span>
+  <h2><span class="num">04.</span>Conceptos clave</h2>
+  <p>Conoce las palabras que usaremos en toda la guía. Pasa el cursor sobre cada tarjeta.</p>
+
+  <div class="conceptos-grid">
+    <div class="concepto">
+      <h4>Organismo sencillo</h4>
+      <p>Ser vivo de estructura simple, a menudo unicelular.</p>
+      <div class="ejemplo">Bacteria, levadura, moho</div>
+    </div>
+    <div class="concepto">
+      <h4>Ciclo reproductor</h4>
+      <p>Secuencia de etapas por las que un organismo se multiplica.</p>
+      <div class="ejemplo">Espora → germinación → crecimiento</div>
+    </div>
+    <div class="concepto">
+      <h4>Reproducción vegetativa</h4>
+      <p>Formación de una planta nueva a partir de una parte vegetativa.</p>
+      <div class="ejemplo">Nueva fresa desde un estolón</div>
+    </div>
+    <div class="concepto">
+      <h4>Estolón</h4>
+      <p>Tallo rastrero que crece sobre la superficie y origina nuevas plantas.</p>
+      <div class="ejemplo">Fresa</div>
+    </div>
+    <div class="concepto">
+      <h4>Rizoma</h4>
+      <p>Tallo subterráneo horizontal que produce brotes.</p>
+      <div class="ejemplo">Jengibre</div>
+    </div>
+    <div class="concepto">
+      <h4>Bulbo</h4>
+      <p>Estructura subterránea con hojas carnosas que almacenan alimento.</p>
+      <div class="ejemplo">Cebolla, ajo</div>
+    </div>
+    <div class="concepto">
+      <h4>Tubérculo</h4>
+      <p>Tallo engrosado con yemas que pueden originar brotes.</p>
+      <div class="ejemplo">Papa</div>
+    </div>
+    <div class="concepto">
+      <h4>Esqueje</h4>
+      <p>Parte de una planta que se corta y se siembra para formar raíces.</p>
+      <div class="ejemplo">Rosa, yuca, albahaca</div>
+    </div>
+    <div class="concepto">
+      <h4>Acodo</h4>
+      <p>Rama doblada y cubierta con tierra hasta que forma raíces.</p>
+      <div class="ejemplo">Buganvilla, jazmín</div>
+    </div>
+    <div class="concepto">
+      <h4>Injerto</h4>
+      <p>Unión de una parte de una planta con otra para que crezcan juntas.</p>
+      <div class="ejemplo">Cítricos, mango, rosales</div>
+    </div>
+  </div>
+
+  <div class="nav-secciones">
+    <button class="nav-btn" onclick="mostrarSeccion('previas')"><span class="label">← Anterior</span>03. Ideas previas</button>
+    <button class="nav-btn menu" onclick="volverMenu()">🏠 Menú</button>
+    <button class="nav-btn" onclick="mostrarSeccion('organismos')"><span class="label">Siguiente →</span>05. Organismos sencillos</button>
+  </div>
+</section>
+
+<!-- ========== Organismos sencillos ========== -->
+<section id="organismos" class="vista-seccion fade-in">
+  <span class="section-tag">Sección 05 · Aprendo</span>
+  <h2><span class="num">05.</span>Reproducción en organismos sencillos</h2>
+  <p>En los organismos sencillos como bacterias, levaduras, algunos protistas y hongos, la reproducción puede ocurrir de manera muy rápida mediante mecanismos como la <strong>división celular</strong>, la formación de <strong>brotes</strong> o la producción de <strong>esporas</strong>.</p>
+  <p>Estos procesos permiten que las poblaciones aumenten cuando el ambiente ofrece condiciones favorables: humedad, alimento y temperatura adecuada. Cuando las condiciones son difíciles, algunas estructuras como las esporas ayudan a la <strong>resistencia</strong>.</p>
+
+  <div class="ciclo-organismos">
+    <h3 style="text-align:center;margin-top:0">🔄 Ciclo interactivo: explora cada etapa</h3>
+    <p style="text-align:center;color:var(--tierra);margin-bottom:20px">Haz clic en cada círculo del ciclo para descubrir qué ocurre.</p>
+
+    <div class="ciclo-svg-container">
+      <svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg">
+        <!-- Flechas circulares -->
+        <defs>
+          <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L0,6 L9,3 z" fill="#7fb069"/>
+          </marker>
+        </defs>
+
+        <!-- Línea curva conectando los círculos -->
+        <path d="M 150 100 Q 300 40 450 100 Q 540 200 450 290 Q 300 340 150 290 Q 60 200 150 100"
+              fill="none" stroke="#d8e8c8" stroke-width="3" stroke-dasharray="6 6"/>
+
+        <!-- Etapa 1: Ambiente favorable -->
+        <g class="ciclo-step" data-info="🌡️ Ambiente favorable: hay humedad, alimento y temperatura adecuada. El organismo está listo para multiplicarse.">
+          <circle cx="150" cy="100" r="48" fill="#7fb069" stroke="#2d5a3d" stroke-width="2"/>
+          <text x="150" y="95" text-anchor="middle" fill="white" font-size="22" font-weight="700">1</text>
+          <text x="150" y="115" text-anchor="middle" fill="white" font-size="11">Ambiente</text>
+          <text x="150" y="170" text-anchor="middle" fill="#2d5a3d" font-size="13" font-weight="600">Condiciones favorables</text>
+        </g>
+
+        <!-- Etapa 2: Reproducción -->
+        <g class="ciclo-step" data-info="🦠 Reproducción: la célula se divide, forma yemas (gemación) o produce esporas. ¡La población crece!">
+          <circle cx="450" cy="100" r="48" fill="#f4c95d" stroke="#8b5a3c" stroke-width="2"/>
+          <text x="450" y="95" text-anchor="middle" fill="#5c3a26" font-size="22" font-weight="700">2</text>
+          <text x="450" y="115" text-anchor="middle" fill="#5c3a26" font-size="11">Reproducción</text>
+          <text x="450" y="170" text-anchor="middle" fill="#5c3a26" font-size="13" font-weight="600">División o esporas</text>
+        </g>
+
+        <!-- Etapa 3: Dispersión -->
+        <g class="ciclo-step" data-info="🌬️ Dispersión: las esporas o nuevos individuos se trasladan por el aire, el agua o sobre seres vivos hasta nuevos lugares.">
+          <circle cx="450" cy="290" r="48" fill="#6ba3c4" stroke="#2d5a3d" stroke-width="2"/>
+          <text x="450" y="285" text-anchor="middle" fill="white" font-size="22" font-weight="700">3</text>
+          <text x="450" y="305" text-anchor="middle" fill="white" font-size="11">Dispersión</text>
+          <text x="450" y="345" text-anchor="middle" fill="#2d5a3d" font-size="13" font-weight="600">Llegan a nuevos lugares</text>
+        </g>
+
+        <!-- Etapa 4: Resistencia -->
+        <g class="ciclo-step" data-info="🛡️ Resistencia: si el ambiente se vuelve difícil (sequía, frío, falta de alimento), algunos forman esporas resistentes que esperan tiempos mejores.">
+          <circle cx="150" cy="290" r="48" fill="#e8a4b8" stroke="#5c3a26" stroke-width="2"/>
+          <text x="150" y="285" text-anchor="middle" fill="white" font-size="22" font-weight="700">4</text>
+          <text x="150" y="305" text-anchor="middle" fill="white" font-size="11">Resistencia</text>
+          <text x="150" y="345" text-anchor="middle" fill="#2d5a3d" font-size="13" font-weight="600">Esporas resistentes</text>
+        </g>
+
+        <!-- Centro -->
+        <text x="300" y="195" text-anchor="middle" fill="#2d5a3d" font-family="serif" font-style="italic" font-size="16">Ciclo de la vida</text>
+        <text x="300" y="215" text-anchor="middle" fill="#7fb069" font-size="11">en organismos sencillos</text>
+      </svg>
+    </div>
+
+    <div class="ciclo-info" id="cicloInfo">👆 Haz clic en un número del ciclo para leer qué sucede en esa etapa.</div>
+  </div>
+
+  <h3 style="margin-top:40px">🔬 Tres formas comunes de reproducción</h3>
+  <div class="estructuras-grid">
+    <div class="estructura" style="--c:#7fb069">
+      <span class="icono">🦠</span>
+      <h4>División celular</h4>
+      <p>Una célula se divide en dos células hijas idénticas. Es muy rápida y permite multiplicar enormes poblaciones en pocas horas.</p>
+      <span class="ej">Ejemplo: bacterias</span>
+    </div>
+    <div class="estructura" style="--c:#f4c95d">
+      <span class="icono">🫧</span>
+      <h4>Gemación (brote)</h4>
+      <p>En el cuerpo del organismo aparece una yema o brote que crece y luego se separa para formar un nuevo individuo.</p>
+      <span class="ej">Ejemplo: levaduras</span>
+    </div>
+    <div class="estructura" style="--c:#e8a4b8">
+      <span class="icono">💨</span>
+      <h4>Esporas</h4>
+      <p>Pequeñas estructuras de dispersión y resistencia que pueden germinar cuando encuentran un ambiente favorable.</p>
+      <span class="ej">Ejemplo: moho del pan</span>
+    </div>
+  </div>
+
+  <div class="nav-secciones">
+    <button class="nav-btn" onclick="mostrarSeccion('conceptos')"><span class="label">← Anterior</span>04. Conceptos clave</button>
+    <button class="nav-btn menu" onclick="volverMenu()">🏠 Menú</button>
+    <button class="nav-btn" onclick="mostrarSeccion('plantas')"><span class="label">Siguiente →</span>06. Reproducción en plantas</button>
+  </div>
+</section>
+
+<!-- ========== Plantas - reproducción vegetativa ========== -->
+<section id="plantas" class="vista-seccion fade-in">
+  <span class="section-tag">Sección 06 · Aprendo</span>
+  <h2><span class="num">06.</span>Reproducción vegetativa natural</h2>
+  <p>Muchas plantas pueden formar nuevos individuos sin necesidad de semillas, usando estructuras que ya poseen: tallos, raíces, hojas o yemas. Cuando esto sucede sin la intervención humana, se llama <strong>reproducción vegetativa natural</strong>.</p>
+
+  <div class="estructuras-grid">
+    <div class="estructura" style="--c:#e8a4b8">
+      <span class="icono">🍓</span>
+      <h4>Estolón</h4>
+      <p>Tallo rastrero que crece sobre la superficie del suelo. En sus extremos forma nuevas plantas con raíces propias.</p>
+      <span class="ej">Fresa</span>
+    </div>
+    <div class="estructura" style="--c:#f4c95d">
+      <span class="icono">🫚</span>
+      <h4>Rizoma</h4>
+      <p>Tallo subterráneo horizontal que se extiende bajo tierra. De sus yemas brotan nuevas plantas.</p>
+      <span class="ej">Jengibre</span>
+    </div>
+    <div class="estructura" style="--c:#7fb069">
+      <span class="icono">🧅</span>
+      <h4>Bulbo</h4>
+      <p>Estructura subterránea formada por hojas carnosas que almacenan alimento. De su base nacen raíces y nuevos brotes.</p>
+      <span class="ej">Cebolla, ajo</span>
+    </div>
+    <div class="estructura" style="--c:#8b5a3c">
+      <span class="icono">🥔</span>
+      <h4>Tubérculo</h4>
+      <p>Tallo subterráneo engrosado que almacena reservas. De sus “ojos” o yemas brotan nuevas plantas.</p>
+      <span class="ej">Papa</span>
+    </div>
+  </div>
+
+  <div class="nav-secciones">
+    <button class="nav-btn" onclick="mostrarSeccion('organismos')"><span class="label">← Anterior</span>05. Organismos sencillos</button>
+    <button class="nav-btn menu" onclick="volverMenu()">🏠 Menú</button>
+    <button class="nav-btn" onclick="mostrarSeccion('tecnicas')"><span class="label">Siguiente →</span>07. Técnicas artificiales</button>
+  </div>
+</section>
+
+<!-- ========== Técnicas artificiales con tabs ========== -->
+<section id="tecnicas" class="vista-seccion fade-in">
+  <span class="section-tag">Sección 07 · Aprendo</span>
+  <h2><span class="num">07.</span>Reproducción vegetativa artificial</h2>
+  <p>Estas técnicas son utilizadas por agricultores, viveros y jardineros para multiplicar plantas con características deseadas: mejor producción, resistencia o frutos de calidad. Explora cada técnica:</p>
+
+  <div class="tecnicas-tabs">
+    <div class="tabs-header">
+      <button class="tab-btn active" data-tab="esqueje">✂️ Esqueje</button>
+      <button class="tab-btn" data-tab="acodo">🪴 Acodo</button>
+      <button class="tab-btn" data-tab="injerto">🌳 Injerto</button>
+    </div>
+
+    <div class="tab-content active" id="tab-esqueje">
+      <h3>El esqueje o estaca</h3>
+      <p>Consiste en cortar una parte sana del tallo de una planta (a veces hojas o raíces) y sembrarla en tierra o agua para que forme raíces y se convierta en una nueva planta.</p>
+      <p><strong>Ejemplos comunes:</strong> rosa, yuca, albahaca, geranios, romero.</p>
+      <div class="pasos-tecnica">
+        <div class="paso"><div class="paso-num">1</div><p>Cortar un tallo sano de la planta madre.</p></div>
+        <div class="paso"><div class="paso-num">2</div><p>Sembrar la parte cortada en tierra húmeda.</p></div>
+        <div class="paso"><div class="paso-num">3</div><p>Regar y cuidar manteniendo la humedad.</p></div>
+        <div class="paso"><div class="paso-num">4</div><p>Esperar que forme raíces y crezca.</p></div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-acodo">
+      <h3>El acodo</h3>
+      <p>Consiste en doblar una rama de la planta madre y cubrir parte de ella con tierra. La rama, sin ser cortada, desarrolla raíces. Cuando ya tiene raíces propias, se separa y se siembra como planta independiente.</p>
+      <p><strong>Ejemplos comunes:</strong> buganvilla, jazmín, hiedra, vid, limonero.</p>
+      <div class="pasos-tecnica">
+        <div class="paso"><div class="paso-num">1</div><p>Doblar la rama hacia el suelo.</p></div>
+        <div class="paso"><div class="paso-num">2</div><p>Cubrir con tierra una parte de la rama.</p></div>
+        <div class="paso"><div class="paso-num">3</div><p>Esperar a que forme raíces.</p></div>
+        <div class="paso"><div class="paso-num">4</div><p>Separar y sembrar la nueva planta.</p></div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-injerto">
+      <h3>El injerto</h3>
+      <p>Consiste en unir una parte (yema o rama) de una planta a otra planta llamada portainjerto, para que crezcan juntas. Es muy útil cuando se quieren combinar las ventajas de dos plantas: por ejemplo, una raíz resistente con frutos deliciosos.</p>
+      <p><strong>Ejemplos comunes:</strong> cítricos, mango, rosales, aguacate, manzano.</p>
+      <div class="pasos-tecnica">
+        <div class="paso"><div class="paso-num">1</div><p>Hacer un corte adecuado en la planta base.</p></div>
+        <div class="paso"><div class="paso-num">2</div><p>Unir una yema o rama a la planta base.</p></div>
+        <div class="paso"><div class="paso-num">3</div><p>Proteger la unión con cinta o cera.</p></div>
+        <div class="paso"><div class="paso-num">4</div><p>Esperar a que la unión cicatrice y crezca.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-secciones">
+    <button class="nav-btn" onclick="mostrarSeccion('plantas')"><span class="label">← Anterior</span>06. Reproducción en plantas</button>
+    <button class="nav-btn menu" onclick="volverMenu()">🏠 Menú</button>
+    <button class="nav-btn" onclick="mostrarSeccion('juegos')"><span class="label">Siguiente →</span>08. 🎮 Zona de juegos</button>
+  </div>
+</section>
+
+<!-- ========== JUEGOS ========== -->
+<section id="juegos" class="vista-seccion fade-in">
+  <span class="section-tag">Sección 08 · Aprendo jugando</span>
+  <h2><span class="num">08.</span>🎮 Zona de juegos</h2>
+  <p>Llegó el momento de poner a prueba lo aprendido. ¡Diviértete con estos cuatro juegos!</p>
+
+  <!-- JUEGO 1: Clasificar Natural vs Artificial -->
+  <div class="juego-container" style="margin-top:32px">
+    <div class="puntaje" id="puntaje1">0 / 7</div>
+    <div class="juego-header">
+      <span class="juego-emoji">🌿</span>
+      <div>
+        <div class="juego-titulo">Juego 1 · Natural o artificial</div>
+        <p class="juego-instruccion">Arrastra cada ejemplo a la columna correcta. ¿Es reproducción vegetativa natural o artificial?</p>
+      </div>
+    </div>
+
+    <div class="items-pool" id="poolItems">
+      <div class="item-drag" draggable="true" data-tipo="natural">🍓 Fresa con estolón</div>
+      <div class="item-drag" draggable="true" data-tipo="artificial">🌹 Rosa por esqueje</div>
+      <div class="item-drag" draggable="true" data-tipo="natural">🧅 Cebolla germinada</div>
+      <div class="item-drag" draggable="true" data-tipo="artificial">🍊 Árbol cítrico injertado</div>
+      <div class="item-drag" draggable="true" data-tipo="natural">🫚 Jengibre bajo tierra</div>
+      <div class="item-drag" draggable="true" data-tipo="artificial">🌿 Rama doblada con tierra</div>
+      <div class="item-drag" draggable="true" data-tipo="natural">🥔 Papa con brotes</div>
+    </div>
+
+    <div class="clasificar-area">
+      <div class="columna-drop natural" data-tipo="natural">
+        <h4>Natural</h4>
+      </div>
+      <div class="columna-drop artificial" data-tipo="artificial">
+        <h4>Artificial</h4>
+      </div>
+    </div>
+
+    <button class="juego-btn" onclick="reiniciarJuego1()">🔄 Reiniciar juego</button>
+    <div class="feedback" id="feedback1"></div>
+  </div>
+
+  <!-- JUEGO 2: Quiz -->
+  <div class="juego-container" style="margin-top:32px">
+    <div class="puntaje" id="puntaje2">0 / 5</div>
+    <div class="juego-header">
+      <span class="juego-emoji">🧠</span>
+      <div>
+        <div class="juego-titulo">Juego 2 · Quiz veloz</div>
+        <p class="juego-instruccion">Elige la respuesta correcta en cada pregunta. ¡Concéntrate!</p>
+      </div>
+    </div>
+    <div id="quizContainer"></div>
+  </div>
+
+  <!-- JUEGO 3: Memoria -->
+  <div class="juego-container" style="margin-top:32px">
+    <div class="puntaje" id="puntaje3">Parejas: 0 / 8</div>
+    <div class="juego-header">
+      <span class="juego-emoji">🎴</span>
+      <div>
+        <div class="juego-titulo">Juego 3 · Memoria botánica</div>
+        <p class="juego-instruccion">Encuentra las parejas: cada concepto con su ejemplo. Voltea dos cartas por turno.</p>
+      </div>
+    </div>
+    <div class="memoria-tablero" id="memoriaTablero"></div>
+    <div class="memoria-info">Intentos: <strong id="intentosMemoria">0</strong> · Parejas: <strong id="paresMemoria">0</strong> / 8</div>
+    <div style="text-align:center;margin-top:16px">
+      <button class="juego-btn" onclick="iniciarMemoria()">🔄 Reiniciar memoria</button>
+    </div>
+  </div>
+
+  <!-- JUEGO 4: Ordenar pasos -->
+  <div class="juego-container" style="margin-top:32px">
+    <div class="juego-header">
+      <span class="juego-emoji">📋</span>
+      <div>
+        <div class="juego-titulo">Juego 4 · Ordena el proceso del esqueje</div>
+        <p class="juego-instruccion">Arrastra los pasos para ponerlos en el orden correcto del 1 al 4.</p>
+      </div>
+    </div>
+    <div class="ordenar-lista" id="ordenarLista">
+      <div class="ordenar-item" draggable="true" data-orden="3"><span class="drag-handle">⋮⋮</span><span>Regar y cuidar manteniendo la humedad</span></div>
+      <div class="ordenar-item" draggable="true" data-orden="1"><span class="drag-handle">⋮⋮</span><span>Cortar un tallo sano de la planta madre</span></div>
+      <div class="ordenar-item" draggable="true" data-orden="4"><span class="drag-handle">⋮⋮</span><span>Esperar que forme raíces y crezca</span></div>
+      <div class="ordenar-item" draggable="true" data-orden="2"><span class="drag-handle">⋮⋮</span><span>Sembrar la parte cortada en tierra húmeda</span></div>
+    </div>
+    <button class="juego-btn" onclick="verificarOrden()">✓ Verificar orden</button>
+    <div class="feedback" id="feedback4"></div>
+  </div>
+
+  <div class="nav-secciones">
+    <button class="nav-btn" onclick="mostrarSeccion('tecnicas')"><span class="label">← Anterior</span>07. Técnicas artificiales</button>
+    <button class="nav-btn menu" onclick="volverMenu()">🏠 Menú</button>
+    <button class="nav-btn" onclick="mostrarSeccion('evaluo')"><span class="label">Siguiente →</span>09. Valoro mis aprendizajes</button>
+  </div>
+</section>
+
+<!-- ========== Autoevaluación ========== -->
+<section id="evaluo" class="vista-seccion fade-in">
+  <span class="section-tag">Sección 09 · Reflexiono</span>
+  <h2><span class="num">09.</span>Valoro mis aprendizajes</h2>
+  <p>Reflexiona sobre tu proceso. Marca con estrellas tu nivel de comprensión en cada criterio.</p>
+
+  <div class="autoeval">
+    <div class="criterio-row">
+      <p>Comprendí qué es la reproducción en organismos sencillos.</p>
+      <div class="estrellas" data-criterio="1">
+        <span class="estrella" data-valor="1">★</span>
+        <span class="estrella" data-valor="2">★</span>
+        <span class="estrella" data-valor="3">★</span>
+        <span class="estrella" data-valor="4">★</span>
+        <span class="estrella" data-valor="5">★</span>
+      </div>
+    </div>
+    <div class="criterio-row">
+      <p>Reconozco ejemplos de reproducción en plantas.</p>
+      <div class="estrellas" data-criterio="2">
+        <span class="estrella" data-valor="1">★</span>
+        <span class="estrella" data-valor="2">★</span>
+        <span class="estrella" data-valor="3">★</span>
+        <span class="estrella" data-valor="4">★</span>
+        <span class="estrella" data-valor="5">★</span>
+      </div>
+    </div>
+    <div class="criterio-row">
+      <p>Diferencio reproducción vegetativa natural y artificial.</p>
+      <div class="estrellas" data-criterio="3">
+        <span class="estrella" data-valor="1">★</span>
+        <span class="estrella" data-valor="2">★</span>
+        <span class="estrella" data-valor="3">★</span>
+        <span class="estrella" data-valor="4">★</span>
+        <span class="estrella" data-valor="5">★</span>
+      </div>
+    </div>
+    <div class="criterio-row">
+      <p>Identifico estolones, rizomas, bulbos y tubérculos.</p>
+      <div class="estrellas" data-criterio="4">
+        <span class="estrella" data-valor="1">★</span>
+        <span class="estrella" data-valor="2">★</span>
+        <span class="estrella" data-valor="3">★</span>
+        <span class="estrella" data-valor="4">★</span>
+        <span class="estrella" data-valor="5">★</span>
+      </div>
+    </div>
+    <div class="criterio-row">
+      <p>Puedo explicar esqueje, acodo e injerto.</p>
+      <div class="estrellas" data-criterio="5">
+        <span class="estrella" data-valor="1">★</span>
+        <span class="estrella" data-valor="2">★</span>
+        <span class="estrella" data-valor="3">★</span>
+        <span class="estrella" data-valor="4">★</span>
+        <span class="estrella" data-valor="5">★</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pregunta tipo Saber -->
+  <div class="juego-container" style="margin-top:40px">
+    <div class="juego-header">
+      <span class="juego-emoji">📝</span>
+      <div>
+        <div class="juego-titulo">Cierre tipo Saber</div>
+        <p class="juego-instruccion">Lee la situación y elige la respuesta correcta.</p>
+      </div>
+    </div>
+    <div class="quiz-pregunta">
+      <h4>En una huerta escolar, una estudiante observa que una planta de fresa produce un tallo largo que se arrastra sobre el suelo. En el extremo aparece una nueva plantica con raíces. Este proceso corresponde a:</h4>
+      <div class="quiz-opciones" id="saberOpciones">
+        <button class="quiz-opcion" data-correcta="false">A. Reproducción por bulbo</button>
+        <button class="quiz-opcion" data-correcta="true">B. Reproducción por estolón</button>
+        <button class="quiz-opcion" data-correcta="false">C. Reproducción por injerto</button>
+        <button class="quiz-opcion" data-correcta="false">D. Reproducción por tubérculo</button>
+      </div>
+      <div class="feedback" id="feedbackSaber"></div>
+    </div>
+  </div>
+
+  <div class="nav-secciones">
+    <button class="nav-btn" onclick="mostrarSeccion('juegos')"><span class="label">← Anterior</span>08. 🎮 Zona de juegos</button>
+    <button class="nav-btn menu" onclick="volverMenu()">🏠 Volver al menú principal</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p class="reflexion">"En Ciencias Naturales no solo memorizamos nombres; observamos estructuras, comparamos procesos y explicamos con evidencias cómo se forman nuevos seres vivos."</p>
+  <div class="creditos">
+    Institución Educativa Normal Superior de Sincelejo<br>
+    Ciencias Naturales · Grado 8° · Período II . Docente: Samara Irina
+  </div>
+</footer>
+
+<script>
+// ============ NAVEGACIÓN ENTRE VISTAS (MENÚ ↔ SECCIONES) ============
+const titulosSecciones = {
+  'aprender': '01. ¿Qué vamos a aprender?',
+  'pregunta': '02. Pregunta orientadora',
+  'previas': '03. Activemos ideas previas',
+  'conceptos': '04. Conceptos clave',
+  'organismos': '05. Organismos sencillos',
+  'plantas': '06. Reproducción vegetativa natural',
+  'tecnicas': '07. Técnicas artificiales',
+  'juegos': '08. 🎮 Zona de juegos',
+  'evaluo': '09. Valoro mis aprendizajes'
+};
+
+function mostrarSeccion(id) {
+  // Ocultar hub
+  document.getElementById('vista-hub').classList.remove('activa');
+  // Ocultar todas las secciones
+  document.querySelectorAll('.vista-seccion').forEach(s => s.classList.remove('activa'));
+  // Mostrar la sección elegida
+  const seccion = document.getElementById(id);
+  if (seccion) {
+    seccion.classList.add('activa');
+    // Disparar fade-in
+    setTimeout(() => seccion.classList.add('visible'), 50);
+  }
+  // Mostrar barra de volver
+  const barra = document.getElementById('barraVolver');
+  barra.classList.add('visible');
+  document.getElementById('seccionActual').textContent = titulosSecciones[id] || '';
+  // Subir al inicio
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function volverMenu() {
+  document.querySelectorAll('.vista-seccion').forEach(s => s.classList.remove('activa'));
+  document.getElementById('vista-hub').classList.add('activa');
+  document.getElementById('barraVolver').classList.remove('visible');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============ ANIMACIÓN FADE-IN AL HACER SCROLL ============
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ============ CICLO INTERACTIVO ============
+document.querySelectorAll('.ciclo-step').forEach(step => {
+  step.addEventListener('click', () => {
+    const info = step.getAttribute('data-info');
+    document.getElementById('cicloInfo').innerHTML = info;
+  });
+});
+
+// ============ TABS DE TÉCNICAS ============
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tab = btn.getAttribute('data-tab');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + tab).classList.add('active');
+  });
+});
+
+// ============ CONFETTI ============
+function lanzarConfetti() {
+  const colores = ['#7fb069', '#f4c95d', '#e8a4b8', '#6ba3c4', '#2d5a3d'];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colores[Math.floor(Math.random() * colores.length)];
+    c.style.animationDuration = (2 + Math.random() * 2) + 's';
+    c.style.animationDelay = Math.random() * 0.3 + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+
+// ============ JUEGO 1: ARRASTRAR Y CLASIFICAR ============
+let puntaje1 = 0;
+let totalItems1 = 7;
+
+function setupDragDrop() {
+  document.querySelectorAll('.item-drag').forEach(item => {
+    item.addEventListener('dragstart', (e) => {
+      item.classList.add('dragging');
+      e.dataTransfer.setData('text/plain', item.dataset.tipo);
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    item.addEventListener('dragend', () => item.classList.remove('dragging'));
+  });
+
+  document.querySelectorAll('.columna-drop').forEach(col => {
+    col.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      col.classList.add('over');
+    });
+    col.addEventListener('dragleave', () => col.classList.remove('over'));
+    col.addEventListener('drop', (e) => {
+      e.preventDefault();
+      col.classList.remove('over');
+      const dragging = document.querySelector('.item-drag.dragging');
+      if (!dragging) return;
+      const tipoEsperado = col.dataset.tipo;
+      const tipoItem = dragging.dataset.tipo;
+      if (tipoItem === tipoEsperado) {
+        dragging.classList.add('correcto');
+        dragging.setAttribute('draggable', 'false');
+        col.appendChild(dragging);
+        puntaje1++;
+        document.getElementById('puntaje1').textContent = puntaje1 + ' / ' + totalItems1;
+        if (puntaje1 === totalItems1) {
+          mostrarFeedback('feedback1', '🎉 ¡Perfecto! Clasificaste todos los ejemplos correctamente. ¡Eres un experto botánico!', 'bien');
+          lanzarConfetti();
+        }
+      } else {
+        dragging.classList.add('incorrecto');
+        setTimeout(() => dragging.classList.remove('incorrecto'), 600);
+        mostrarFeedback('feedback1', '🤔 Casi… piensa: ¿interviene el ser humano o sucede por sí solo en la naturaleza?', 'mal');
+        setTimeout(() => document.getElementById('feedback1').classList.remove('show'), 3000);
+      }
+    });
+  });
+}
+
+function reiniciarJuego1() {
+  const pool = document.getElementById('poolItems');
+  const items = document.querySelectorAll('.item-drag');
+  // Mezclar
+  const arr = Array.from(items);
+  arr.forEach(item => {
+    item.classList.remove('correcto', 'incorrecto');
+    item.setAttribute('draggable', 'true');
+    pool.appendChild(item);
+  });
+  // Reordenar aleatoriamente
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    pool.appendChild(arr[Math.floor(Math.random() * arr.length)]);
+  }
+  puntaje1 = 0;
+  document.getElementById('puntaje1').textContent = '0 / ' + totalItems1;
+  document.getElementById('feedback1').classList.remove('show');
+}
+
+function mostrarFeedback(id, msg, tipo) {
+  const fb = document.getElementById(id);
+  fb.textContent = msg;
+  fb.className = 'feedback show ' + tipo;
+}
+
+setupDragDrop();
+
+// ============ JUEGO 2: QUIZ ============
+const preguntas = [
+  {
+    pregunta: "¿Qué estructura usa la fresa para reproducirse de forma natural?",
+    opciones: ["Bulbo", "Estolón", "Injerto", "Esqueje"],
+    correcta: 1
+  },
+  {
+    pregunta: "Cuando una bacteria se divide en dos células hijas idénticas, hablamos de:",
+    opciones: ["Esporulación", "Gemación", "División celular", "Injerto"],
+    correcta: 2
+  },
+  {
+    pregunta: "El moho del pan se reproduce y dispersa principalmente por:",
+    opciones: ["Esporas", "Semillas", "Estolones", "Tubérculos"],
+    correcta: 0
+  },
+  {
+    pregunta: "¿Cuál de estos NO es un ejemplo de reproducción vegetativa artificial?",
+    opciones: ["Esqueje de rosa", "Injerto de mango", "Papa con brotes", "Acodo de buganvilla"],
+    correcta: 2
+  },
+  {
+    pregunta: "Un agricultor quiere multiplicar un árbol de mango que da frutos muy dulces. La técnica más adecuada es:",
+    opciones: ["Sembrar la semilla del fruto", "Hacer un injerto", "Esperar a que produzca esporas", "Dividir el tronco"],
+    correcta: 1
+  }
+];
+
+let puntaje2 = 0;
+let respondidas = new Set();
+
+function renderQuiz() {
+  const cont = document.getElementById('quizContainer');
+  cont.innerHTML = '';
+  preguntas.forEach((p, idx) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-pregunta';
+    div.innerHTML = `
+      <h4>${idx+1}. ${p.pregunta}</h4>
+      <div class="quiz-opciones">
+        ${p.opciones.map((op, i) => `<button class="quiz-opcion" data-preg="${idx}" data-op="${i}">${op}</button>`).join('')}
+      </div>
+    `;
+    cont.appendChild(div);
+  });
+
+  cont.querySelectorAll('.quiz-opcion').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const preg = parseInt(btn.dataset.preg);
+      const op = parseInt(btn.dataset.op);
+      if (respondidas.has(preg)) return;
+      respondidas.add(preg);
+      const correcta = preguntas[preg].correcta;
+      const grupo = btn.parentElement.querySelectorAll('.quiz-opcion');
+      grupo.forEach(b => b.disabled = true);
+      if (op === correcta) {
+        btn.classList.add('correcta');
+        puntaje2++;
+        if (puntaje2 === preguntas.length) {
+          setTimeout(lanzarConfetti, 300);
+        }
+      } else {
+        btn.classList.add('incorrecta');
+        grupo[correcta].classList.add('correcta');
+      }
+      document.getElementById('puntaje2').textContent = puntaje2 + ' / ' + preguntas.length;
+    });
+  });
+}
+renderQuiz();
+
+// ============ JUEGO 3: MEMORIA ============
+const pares = [
+  { concepto: 'Estolón', ejemplo: '🍓' },
+  { concepto: 'Rizoma', ejemplo: '🫚' },
+  { concepto: 'Bulbo', ejemplo: '🧅' },
+  { concepto: 'Tubérculo', ejemplo: '🥔' },
+  { concepto: 'Esqueje', ejemplo: '🌹' },
+  { concepto: 'Acodo', ejemplo: '🪴' },
+  { concepto: 'Injerto', ejemplo: '🍊' },
+  { concepto: 'Espora', ejemplo: '🍞' }
+];
+
+let cartas = [];
+let volteadas = [];
+let acertadas = 0;
+let intentos = 0;
+let bloqueado = false;
+
+function iniciarMemoria() {
+  cartas = [];
+  volteadas = [];
+  acertadas = 0;
+  intentos = 0;
+  document.getElementById('intentosMemoria').textContent = '0';
+  document.getElementById('paresMemoria').textContent = '0';
+
+  pares.forEach((par, idx) => {
+    cartas.push({ id: idx, tipo: 'concepto', contenido: par.concepto });
+    cartas.push({ id: idx, tipo: 'ejemplo', contenido: par.ejemplo });
+  });
+  // Mezclar
+  for (let i = cartas.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cartas[i], cartas[j]] = [cartas[j], cartas[i]];
+  }
+
+  const tablero = document.getElementById('memoriaTablero');
+  tablero.innerHTML = '';
+  cartas.forEach((c, idx) => {
+    const carta = document.createElement('div');
+    carta.className = 'carta';
+    carta.dataset.idx = idx;
+    carta.dataset.id = c.id;
+    carta.dataset.contenido = c.contenido;
+    carta.dataset.tipo = c.tipo;
+    carta.addEventListener('click', () => voltear(carta));
+    tablero.appendChild(carta);
+  });
+}
+
+function voltear(carta) {
+  if (bloqueado || carta.classList.contains('volteada') || carta.classList.contains('acertada')) return;
+  carta.classList.add('volteada');
+  carta.textContent = carta.dataset.contenido;
+  volteadas.push(carta);
+  if (volteadas.length === 2) {
+    bloqueado = true;
+    intentos++;
+    document.getElementById('intentosMemoria').textContent = intentos;
+    const [a, b] = volteadas;
+    if (a.dataset.id === b.dataset.id) {
+      setTimeout(() => {
+        a.classList.add('acertada');
+        b.classList.add('acertada');
+        volteadas = [];
+        bloqueado = false;
+        acertadas++;
+        document.getElementById('paresMemoria').textContent = acertadas;
+        document.getElementById('puntaje3').textContent = 'Parejas: ' + acertadas + ' / 8';
+        if (acertadas === pares.length) {
+          setTimeout(lanzarConfetti, 200);
+        }
+      }, 500);
+    } else {
+      setTimeout(() => {
+        a.classList.remove('volteada');
+        b.classList.remove('volteada');
+        a.textContent = '';
+        b.textContent = '';
+        volteadas = [];
+        bloqueado = false;
+      }, 900);
+    }
+  }
+}
+
+iniciarMemoria();
+
+// ============ JUEGO 4: ORDENAR ============
+let arrastrado = null;
+
+function setupOrdenar() {
+  const lista = document.getElementById('ordenarLista');
+  lista.querySelectorAll('.ordenar-item').forEach(item => {
+    item.addEventListener('dragstart', () => {
+      arrastrado = item;
+      item.classList.add('dragging');
+    });
+    item.addEventListener('dragend', () => {
+      item.classList.remove('dragging');
+      arrastrado = null;
+    });
+    item.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      const target = e.currentTarget;
+      if (arrastrado && arrastrado !== target) {
+        const rect = target.getBoundingClientRect();
+        const midpoint = rect.top + rect.height / 2;
+        if (e.clientY < midpoint) {
+          lista.insertBefore(arrastrado, target);
+        } else {
+          lista.insertBefore(arrastrado, target.nextSibling);
+        }
+      }
+    });
+  });
+}
+setupOrdenar();
+
+function verificarOrden() {
+  const items = document.querySelectorAll('#ordenarLista .ordenar-item');
+  let correctos = 0;
+  items.forEach((item, idx) => {
+    item.classList.remove('correcto', 'incorrecto');
+    if (parseInt(item.dataset.orden) === idx + 1) {
+      item.classList.add('correcto');
+      correctos++;
+    } else {
+      item.classList.add('incorrecto');
+    }
+  });
+  if (correctos === items.length) {
+    mostrarFeedback('feedback4', '🎉 ¡Excelente! Ordenaste perfectamente el proceso del esqueje.', 'bien');
+    lanzarConfetti();
+  } else {
+    mostrarFeedback('feedback4', `Acertaste ${correctos} de ${items.length}. Vuelve a intentarlo: piensa en qué se hace primero, antes de sembrar.`, 'mal');
+  }
+}
+
+// ============ AUTOEVALUACIÓN ESTRELLAS ============
+document.querySelectorAll('.estrellas').forEach(grupo => {
+  const estrellas = grupo.querySelectorAll('.estrella');
+  estrellas.forEach(est => {
+    est.addEventListener('click', () => {
+      const valor = parseInt(est.dataset.valor);
+      estrellas.forEach(e => {
+        if (parseInt(e.dataset.valor) <= valor) {
+          e.classList.add('activa');
+        } else {
+          e.classList.remove('activa');
+        }
+      });
+    });
+    est.addEventListener('mouseenter', () => {
+      const valor = parseInt(est.dataset.valor);
+      estrellas.forEach(e => {
+        if (parseInt(e.dataset.valor) <= valor) {
+          e.style.color = '#f4c95d';
+        }
+      });
+    });
+    est.addEventListener('mouseleave', () => {
+      estrellas.forEach(e => {
+        if (!e.classList.contains('activa')) {
+          e.style.color = '';
+        }
+      });
+    });
+  });
+});
+
+// ============ CIERRE TIPO SABER ============
+document.querySelectorAll('#saberOpciones .quiz-opcion').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const todas = document.querySelectorAll('#saberOpciones .quiz-opcion');
+    todas.forEach(b => b.disabled = true);
+    if (btn.dataset.correcta === 'true') {
+      btn.classList.add('correcta');
+      mostrarFeedback('feedbackSaber', '🎉 ¡Correcto! La fresa se reproduce por estolón: un tallo rastrero que origina nuevas plantitas con raíces.', 'bien');
+      lanzarConfetti();
+    } else {
+      btn.classList.add('incorrecta');
+      todas.forEach(b => { if (b.dataset.correcta === 'true') b.classList.add('correcta'); });
+      mostrarFeedback('feedbackSaber', '🤔 La respuesta correcta era B. El estolón es un tallo rastrero que forma nuevas plantas en sus extremos, como ocurre con la fresa.', 'mal');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
